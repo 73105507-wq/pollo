@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pardos Chicken - El Sabor Peruano</title>
+    <!-- Iconos oficiales -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- COLORES CORPORATIVOS --- */
+        :root {
+            --bg-global: #f4f4f7;
+            --bg-navbar: #ffffff;
+            --bg-card: #ffffff;
+            --bg-footer: #111111;
+            --text-main: #1d1d1f;
+            --text-muted: #6e6e73;
+            --border-color: #e5e5ea;
+            --brand-red: #e30613;
+            --brand-red-hover: #b8050f;
+            --shadow: rgba(0, 0, 0, 0.06);
+        }
+
+        [data-theme="dark"] {
+            --bg-global: #0c0c0e;
+            --bg-navbar: #16161a;
+            --bg-card: #1c1c21;
+            --bg-footer: #09090b;
+            --text-main: #f5f5f7;
+            --text-muted: #8e8e93;
+            --border-color: #2c2c31;
+            --shadow: rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-global);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 40px;
+            background: var(--bg-navbar);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo-space {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .logo-space img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .location-badge {
+            color: var(--brand-red);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-center-menu {
+            display: flex;
+            list-style: none;
+            gap: 24px;
+        }
+
+        .nav-center-menu a {
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            padding: 9px 16px 9px 38px;
+            border: 1px solid var(--border-color);
+            border-radius: 30px;
+            font-size: 13px;
+            width: 200px;
+            background-color: var(--bg-global);
+            color: var(--text-main);
+            outline: none;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .my-order-btn {
+            color: var(--text-main);
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .my-order-btn i {
+            color: var(--brand-red);
+        }
+
+        .btn-login {
+            background-color: var(--brand-red);
+            color: #ffffff;
+            border: none;
+            padding: 9px 20px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        /* --- AUTOMATIC SLIDER --- */
+        .slider-wrapper {
+            position: relative;
+            width: 100%;
+            height: 380px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .slider-container {
+            display: flex;
+            width: 300%;
+            height: 100%;
+            transition: transform 0.6s ease;
+        }
+
+        .slide-item {
+            width: 100%;
+            height: 100%;
+        }
+
+        .slide-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+        }
+
+        .dot-indicator {
+            width: 8px;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .dot-indicator.active {
+            background: #ffffff;
+        }
+
+        /* --- GRID CATEGORIAS --- */
+        .content-layout {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .grid-menu {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
+        }
+
+        .menu-card {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 14px var(--shadow);
+            cursor: pointer;
+            height: 220px;
+        }
+
+        .menu-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s;
+        }
+
+        .menu-card:hover img {
+            transform: scale(1.03);
+        }
+
+        .card-label {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 20px 15px;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+        }
+
+        .w-half { grid-column: span 6; }
+        .w-large { grid-column: span 8; }
+        .w-small { grid-column: span 4; }
+
+        /* --- FORMULARIO DE PEDIDO MEJORADO (HUMANO Y AMIGABLE) --- */
+        .order-container {
+            max-width: 580px;
+            margin: 60px auto;
+            padding: 40px 35px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px var(--shadow);
+            scroll-margin-top: 90px;
+            text-align: center;
+        }
+
+        .order-container h3 {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .order-container p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        .input-block {
+            margin-bottom: 22px;
+            text-align: left;
+        }
+
+        .input-block label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            color: var(--text-main);
+            letter-spacing: 0.5px;
+        }
+
+        .input-block input, .input-block select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            background-color: var(--bg-global);
+            color: var(--text-main);
+            font-size: 14px;
+            outline: none;
+        }
+
+        .input-block input:focus, .input-block select:focus {
+            border-color: var(--brand-red);
+            background-color: var(--bg-card);
+        }
+
+        .btn-submit-order {
+            width: 100%;
+            background-color: var(--brand-red);
+            color: #ffffff;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(227, 6, 19, 0.2);
+            margin-top: 10px;
+        }
+
+        .btn-submit-order:hover {
+            background-color: var(--brand-red-hover);
+        }
+
+        /* --- MODAL DE INGRESO IDÉNTICO (image_474940.png) --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .login-modal {
+            background: #ffffff;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 20px;
+            padding: 30px 24px;
+            position: relative;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px; right: 20px;
+            font-size: 20px;
+            color: #e30613;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .avatar-space {
+            width: 100px;
+            height: 100px;
+            background: #ffccd0; /* Fondo rosado del pollito */
+            border-radius: 50%;
+            margin: 0 auto 15px auto;
+            overflow: hidden;
+        }
+
+        .avatar-space img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .login-modal h4 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #111111;
+            margin-bottom: 25px;
+        }
+
+        .modal-field {
+            text-align: left;
+            margin-bottom: 15px;
+        }
+
+        .modal-field label {
+            display: block;
+            font-size: 13px;
+            color: #333333;
+            margin-bottom: 6px;
+        }
+
+        .modal-field input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e5e5ea;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            background: #ffffff;
+        }
+
+        .forgot-pass {
+            text-align: right;
+            display: block;
+            font-size: 12px;
+            color: var(--brand-red);
+            text-decoration: none;
+            margin-top: -5px;
+            margin-bottom: 20px;
+        }
+
+        .btn-modal-login {
+            width: 100%;
+            background: #dddddd; /* Gris inactivo original */
+            color: #888888;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: not-allowed;
+            margin-bottom: 15px;
+        }
+
+        .btn-guest {
+            color: var(--brand-red);
+            background: none;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 15px;
+        }
+
+        .separator {
+            font-size: 12px;
+            color: #aaa;
+            margin: 10px 0;
+            position: relative;
+        }
+
+        .btn-google {
+            width: 100%;
+            background: #ffffff;
+            color: #333333;
+            border: 1px solid #e5e5ea;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .google-icon {
+            width: 18px;
+            height: 18px;
+        }
+
+        .modal-legal {
+            font-size: 10px;
+            color: #777777;
+            margin-top: 15px;
+            line-height: 1.4;
+        }
+
+        .modal-legal a { color: #555555; text-decoration: underline; }
+
+        .register-prompt {
+            font-size: 13px;
+            color: #111111;
+            margin-top: 25px;
+        }
+
+        .register-prompt a {
+            color: var(--brand-red);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        /* --- FOOTER & FLOTANTES --- */
+        .site-footer {
+            background-color: var(--bg-footer);
+            color: var(--text-muted);
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .footer-links a {
+            color: #ffffff;
+            text-decoration: none;
+            margin: 0 12px;
+            cursor: pointer;
+        }
+
+        .action-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 1000;
+        }
+
+        .circle-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: #ffffff;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .theme-switcher { background-color: var(--text-main); color: var(--bg-navbar); }
+        .theme-switcher .fa-sun { display: none; }
+        [data-theme="dark"] .theme-switcher .fa-moon { display: none; }
+        [data-theme="dark"] .theme-switcher .fa-sun { display: block; }
+
+        @media (max-width: 768px) {
+            .nav-center-menu, .location-badge, .search-box { display: none; }
+            .slider-wrapper { height: 200px; }
+            .w-half, .w-large, .w-small { grid-column: span 12; }
+            .menu-card { height: 160px; }
+            .order-container { padding: 25px 20px; margin: 20px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="nav-left">
+            <div class="logo-space" onclick="scrollToForm()">
+                <img src="tu-logo-pardos.png" alt="Logo">
+            </div>
+            <div class="location-badge" onclick="scrollToForm()">
+                <i class="fa-solid fa-location-dot"></i> Entregar a Lima <i class="fa-solid fa-chevron-down" style="font-size: 8px;"></i>
+            </div>
+        </div>
+        <ul class="nav-center-menu">
+            <li><a onclick="scrollToForm()">Promociones</a></li>
+            <li><a onclick="scrollToForm()">Categorías</a></li>
+            <li><a onclick="scrollToForm()">Carta Salón</a></li>
+        </ul>
+        <div class="nav-right">
+            <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="text" placeholder="¿Qué se te antoja?"></div>
+            <a onclick="openLoginModal()" class="my-order-btn"><i class="fa-solid fa-basket-shopping"></i> Mi Pedido</a>
+            <button class="btn-login" onclick="openLoginModal()">Ingresar</button>
+        </div>
+    </header>
+
+    <!-- AUTOMATIC SLIDER -->
+    <section class="slider-wrapper">
+        <div class="slider-container" id="sliderContainer">
+            <div class="slide-item" onclick="scrollToForm()"><img src="tu-banner-1.jpg"></div>
+            <div class="slide-item" onclick="scrollToForm()"><img src="tu-banner-2.jpg"></div>
+            <div class="slide-item" onclick="scrollToForm()"><img src="tu-banner-3.jpg"></div>
+        </div>
+        <div class="slider-dots">
+            <span class="dot-indicator active" onclick="setSlide(0)"></span>
+            <span class="dot-indicator" onclick="setSlide(1)"></span>
+            <span class="dot-indicator" onclick="setSlide(2)"></span>
+        </div>
+    </section>
+
+    <!-- MENÚ -->
+    <main class="content-layout">
+        <div class="grid-menu">
+            <div class="menu-card w-half" onclick="pickItem('Pardos Brasa')"><img src="pardos-brasa.jpg"><div class="card-label">Pardos Brasa</div></div>
+            <div class="menu-card w-half" onclick="pickItem('Anticuchos y Mollejitas')"><img src="anticuchos.jpg"><div class="card-label">Anticuchos y Mollejitas</div></div>
+            <div class="menu-card w-large" onclick="pickItem('Chicharrones')"><img src="chicharrones.jpg"><div class="card-label">Chicharrones</div></div>
+            <div class="menu-card w-small" onclick="pickItem('Guarniciones')"><img src="guarniciones.jpg"><div class="card-label">Guarniciones</div></div>
+            <div class="menu-card w-small" onclick="pickItem('Adicionales')"><img src="adicionales.jpg"><div class="card-label">Adicionales</div></div>
+            <div class="menu-card w-small" onclick="pickItem('Bebidas')"><img src="bebidas.jpg"><div class="card-label">Bebidas</div></div>
+            <div class="menu-card w-small" onclick="pickItem('Postres')"><img src="postres.jpg"><div class="card-label">Postres</div></div>
+        </div>
+    </main>
+
+    <!-- FORMULARIO DE PEDIDO (HUMANO Y REVISADO) -->
+    <section id="pedido-seccion" class="order-container">
+        <h3>¡Arma tu mesa con el sabor peruano!</h3>
+        <p>Cuéntanos qué se te antoja hoy y lo mandamos volando a tu dirección.</p>
+        
+        <form onsubmit="sendOrder(event)">
+            <div class="input-block">
+                <label for="client">¿A nombre de quién va el banquete?</label>
+                <input type="text" id="client" required placeholder="Escribe tu nombre aquí">
+            </div>
+
+            <div class="input-block">
+                <label for="food-select">Tu antojo preferido de hoy</label>
+                <select id="food-select" required>
+                    <option value="">Haz clic para elegir de la lista...</option>
+                    <option value="Pardos Brasa">Pardos Brasa</option>
+                    <option value="Anticuchos y Mollejitas">Anticuchos y Mollejitas</option>
+                    <option value="Chicharrones">Chicharrones</option>
+                    <option value="Guarniciones">Guarniciones</option>
+                    <option value="Adicionales">Adicionales</option>
+                    <option value="Bebidas">Bebidas</option>
+                    <option value="Postres">Postres</option>
+                </select>
+            </div>
+
+            <div class="input-block">
+                <label for="loc">¿A dónde llevamos el antojo?</label>
+                <input type="text" id="loc" required placeholder="Tu calle, número o departamento exacto">
+            </div>
+
+            <button type="submit" class="btn-submit-order">¡Enviar a la cocina!</button>
+        </form>
+    </section>
+
+    <!-- MODAL DE INGRESO (RÉPLICA FIEL) -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="login-modal">
+            <button class="close-modal" onclick="closeLoginModal()"><i class="fa-solid fa-xmark"></i></button>
+            <div class="avatar-space">
+                <!-- RUTA PARA LA FOTO DEL POLLITO CON LENTES -->
+                <img src="tu-pollito-lentes.png" alt="Pollito Pardos">
+            </div>
+            <h4>¡Bienvenido a Pardos Chicken!</h4>
+            
+            <div class="modal-field">
+                <label>Correo electrónico</label>
+                <input type="email" placeholder="Introduce tu correo">
+            </div>
+            <div class="modal-field">
+                <label>Contraseña</label>
+                <input type="password" placeholder="Introduce tu contraseña">
+            </div>
+            
+            <a href="#" class="forgot-pass">Recuperar contraseña</a>
+            
+            <button class="btn-modal-login">Ingresar</button>
+            
+            <button class="btn-guest" onclick="closeLoginModal(); scrollToForm();"><i class="fa-solid fa-user-tag"></i> Continuar como invitado</button>
+            
+            <div class="separator">ó</div>
+            
+            <button class="btn-google">
+                <!-- Icono de Google simulado con SVG plano para evitar enlaces rotos -->
+                <svg class="google-icon" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5.04c1.65 0 3.13.57 4.3 1.69l3.21-3.21C17.55 1.76 14.97 1 12 1 7.35 1 3.41 3.66 1.48 7.55l3.85 2.99C6.27 7.17 8.92 5.04 12 5.04z"/><path fill="#4285F4" d="M23.45 12.27c0-.82-.07-1.61-.21-2.38H12v4.51h6.43c-.28 1.44-1.09 2.66-2.31 3.48l3.58 2.78c2.1-1.94 3.31-4.79 3.31-8.39z"/><path fill="#FBBC05" d="M5.33 14.56c-.24-.72-.38-1.49-.38-2.28s.14-1.56.38-2.28L1.48 7.55C.54 9.43 0 11.53 0 13.75s.54 4.32 1.48 6.2l3.85-2.99z"/><path fill="#34A853" d="M12 23c3.24 0 5.97-1.08 7.96-2.91l-3.58-2.78c-.99.66-2.26 1.06-3.38 1.06-3.08 0-5.73-2.13-6.67-5.5l-3.85 2.99C3.41 20.34 7.35 23 12 23z"/></svg>
+                Ingresar con Google
+            </button>
+            
+            <p class="modal-legal">Al ingresar con Google, aceptas nuestros <a href="#">términos y condiciones</a> y <a href="#">políticas de privacidad</a>.</p>
+            
+            <p class="register-prompt">¿No tienes una cuenta? Regístrate <a href="#">aquí</a></p>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-links"><a onclick="scrollToForm()">Nosotros</a><a onclick="scrollToForm()">Contáctanos</a><a onclick="scrollToForm()">Libro de Reclamaciones</a></div>
+        <p style="margin-top:15px; font-size:11px;">&copy; 2026 Pardos Chicken - Interfaz Humana Mejorada</p>
+    </footer>
+
+    <!-- INTERRUPTORES -->
+    <div class="action-float">
+        <button class="circle-btn theme-switcher" onclick="toggleTheme()"><i class="fa-solid fa-moon"></i><i class="fa-solid fa-sun"></i></button>
+        <a href="https://wa.me/51999999999" class="circle-btn" style="background-color: #25d366;" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+    </div>
+
+    <script>
+        // Carrusel
+        let slide = 0;
+        const total = 3;
+        const container = document.getElementById('sliderContainer');
+        const indicators = document.querySelectorAll('.dot-indicator');
+        
+        function moveSlide() {
+            slide = (slide + 1) % total;
+            container.style.transform = `translateX(-${(slide * 100) / total}%)`;
+            indicators.forEach((ind, i) => ind.classList.toggle('active', i === slide));
+        }
+        let interval = setInterval(moveSlide, 4000);
+
+        function setSlide(i) {
+            clearInterval(interval);
+            slide = i;
+            container.style.transform = `translateX(-${(slide * 100) / total}%)`;
+            indicators.forEach((ind, idx) => ind.classList.toggle('active', idx === slide));
+            interval = setInterval(moveSlide, 4000);
+        }
+
+        // Acciones formulario
+        function scrollToForm() { document.getElementById('pedido-seccion').scrollIntoView({ behavior: 'smooth' }); }
+        function pickItem(name) { document.getElementById('food-select').value = name; scrollToForm(); }
+        function sendOrder(e) { e.preventDefault(); alert(`¡Listo! Recibimos tu pedido. La cocina ya está preparando tu orden.`); }
+
+        // Modal
+        function openLoginModal() { document.getElementById('loginModal').classList.add('open'); }
+        function closeLoginModal() { document.getElementById('loginModal').classList.remove('open'); }
+        
+        // Tema
+        function toggleTheme() {
+            const el = document.documentElement;
+            el.getAttribute('data-theme') === 'dark' ? el.removeAttribute('data-theme') : el.setAttribute('data-theme', 'dark');
+        }
+    </script>
+</body>
+</html>
